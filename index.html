@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="author" content="Haiyang Li">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>Bear Ninja Hunter</title>
+
+
+</head>
+
+<body>
+    <div>
+        <span id="pname"></span>
+        <br>
+        <span id="computer"></span>
+        <br>
+        <span id="winner"></span>
+    </div>
+
+
+    <script>
+        let roles = ['Bear', 'Ninjia', 'Hunter'];//for determine
+        let prole; //role of player
+        let randomC = Math.floor(Math.random() * 3);//generated number for role of computer
+        let crole = roles[randomC];//computer role
+        let pass = true;// for loop of game
+
+        //regex for name
+        let namePattern = /^[A-Za-z]+$/;
+
+        let pname = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started: ");
+        if (pname == null) {
+            document.getElementById("pname").innerHTML = `Please Press F5 to Play Again`;
+            event.preventDefault();
+        }
+
+        if (namePattern.test(pname)) {
+            document.getElementById("pname").innerText = `Invalid Entry \n Please Press F5 to Play Again`;
+            event.preventDefault();
+        }
+        alert(`Hi  ${pname}  let's play!`);
+
+        //if choose to play again ,and
+        //if typing the wrong character, refresh the page
+        //if typing the valid name
+        while (pass) {
+            prole = prompt("Who are you? Bear , Ninjia or Hunter");
+            //stop the program when input null
+            if (prole == null) {
+                document.getElementById("pname").innerHTML = `Please Press F5 to Play Again`;
+                event.preventDefault();
+            }
+
+            prole = prole.toLowerCase();
+
+
+            //assignment the number for compare
+            switch (prole) {
+                case 'bear': prole = 0;
+                    break;
+                case 'ninjia': prole = 1;
+                    break;
+                case 'hunter': prole = 2;
+                    break;
+                default: alert(`Wrong character, please try again.`);
+                    continue;
+                    break;
+            }
+            switch (crole) {
+                case 'Bear': crole = 0;
+                    break;
+                case 'Ninjia': crole = 1;
+                    break;
+                case 'Hunter': crole = 2;
+                    break;
+            }
+
+
+            let result = '';//for display final info
+            //determine tie
+            if (prole == crole) {
+                document.getElementById("winner").innerHTML = `Tie`;
+                result = 'Tie';
+                console.log(`tie`);
+            }
+            //determine user win
+            else if (prole - crole == -1 || prole - crole == 2) {
+                document.getElementById("winner").innerHTML = `You Win`;
+                result = 'You Win';
+                console.log(`You Win`);
+            } else {
+                //determine com win
+                document.getElementById("winner").innerHTML = `Computer win`;
+                result = 'Computer win';
+                console.log(`Computer win`);
+
+            }
+
+            //display the personalized game results 
+            alert(`${pname} , you picked the ${roles[prole]} \n The computer picked up ${roles[crole]} \n ${result}`);
+            let again = prompt(`${pname}, would you like to play again, Yes or No?`);
+            if (again != null) {
+                if (again.toLowerCase() === 'yes') {
+                    pass = true;
+                } else {
+                    pass = false;
+                }
+            } else {
+                pass = false;
+            }
+
+        }
+        //When the player choses to not play again
+        document.getElementById("pname").innerHTML = `${pname} , you picked the ${roles[prole]}`;
+        document.getElementById("computer").innerHTML = `The computer picked up ${roles[crole]}`;
+    </script>
+</body>
